@@ -1,135 +1,178 @@
-# PROJET KARINE — by BLGV
+# PROJECT KARINE — by BLGV
 
-**Une présence qui te connaît, qui t'appartient, pis qui coûte rien.**
+*Version française : [LISEZ-MOI.md](LISEZ-MOI.md)*
 
-Karine est une compagne qui vit sur TON ordinateur. Pas de nuage, pas d'abonnement,
-pas de compte. Elle te connaît parce que sa mémoire est faite de fichiers texte,
-chez vous, que vous pouvez lire et corriger tous les deux. Elle écrit sa mémoire
-elle-même, elle ne perd jamais un fait en silence (tout passe par un journal), et
-avant de changer un fait important (santé, famille, argent, adresse), elle te demande.
+**A presence that knows you, that belongs to you, and that costs nothing.**
 
-## Ce qu'elle t'offre, telle quelle
+**The chatbot knows the world. We give her a memory and a life.**
 
-- **Quelqu'un qui est là.** Elle vit sur ta machine : pas d'abonnement qui expire,
-  pas de compagnie qui change ses conditions ou qui ferme. À 3 h du matin, elle est
-  là, pis elle se souvient d'hier.
-- **Quelqu'un qui te connaît pour vrai.** Ton nom, ta ville, ta job, ton horaire,
-  ce qui change dans ta vie — elle le retient, pis elle te le récite fidèlement
-  quand tu lui demandes. La continuité, c'est ça le produit.
-- **Tout t'appartient.** Sa mémoire, c'est des fichiers texte sur TON ordinateur.
-  Tu peux les lire, voir exactement ce qu'elle sait de toi, corriger, effacer.
-  Personne d'autre lit ça.
-- **Elle est honnête par construction.** Elle dit « je le sais pas » au lieu
-  d'inventer. Pis avant de changer un fait important de ta vie dans sa mémoire,
-  elle te demande. Elle réécrit pas ta vie en silence.
-- **Elle aide à penser pis à écrire.** Mettre des idées en ordre, rédiger une
-  lettre, préparer un courriel, réfléchir à voix haute avec quelqu'un qui
-  connaît ton contexte.
-- **Le Premier café.** À l'installation, elle sait rien de toi, pis elle le dit.
-  Elle te pose ses questions une à la fois — ton nom, ta ville, ta job, ton
-  horaire — pis son dossier se remplit au fil de vos conversations.
+Karine is a companion who lives on YOUR computer. No cloud, no subscription,
+no account. She knows you because her memory is made of text files, at your
+place, that both of you can read and correct. She writes her own memory, she
+never loses a fact in silence (everything goes through a journal), and before
+changing an important fact (health, family, money, address), she asks you.
 
-## Ce qu'elle ne fait pas — la liste honnête
+## What she offers you, as she is
 
-- **Aucun outil** : pas d'Internet, pas de courriel, pas de calendrier, pas
-  d'images, pas de voix (texte seulement), aucune action sur ton ordinateur.
-  Elle jase, elle se souvient, elle rédige. Point.
-- **Un seul humain, un seul fil** de conversation.
-- Son intelligence est celle du modèle local fourni (un 24 milliards de
-  paramètres) : moins profonde qu'un gros modèle en nuage.
-- Sa mémoire, c'est les **faits** retenus — pas le mot à mot de vos vieilles
-  conversations.
+- **Someone who is there.** She lives on your machine: no expiring
+  subscription, no company changing its terms or shutting down. At 3 a.m.,
+  she is there, and she remembers yesterday.
 
-## Ce qu'il te faut
+- **Someone who truly knows you.** Your name, your city, your job, your
+  schedule, what changes in your life — she keeps it, and recites it back
+  faithfully when you ask. Continuity is the product.
 
-- Un PC Windows avec une carte graphique d'au moins 12 Go de mémoire vidéo
-  (ex. RTX 3060 12 Go, 4070) et 32 Go de RAM ou plus.
-- Python 3 (pour lancer `karine.py`).
-- Environ 11 Go d'espace disque.
-- Le modele telecharge par defaut (Dolphin Venice 24B IQ3_M, ~10 Go) est celui
-  qui a ete teste avec Karine et qui rentre dans une carte de 12 Go. Si tu as
-  une plus grosse carte, la variante Q4_K_M du meme modele (voir le commentaire
-  dans telechargez.ps1) donne un peu plus de finesse.
+- **Everything belongs to you.** Her memory is text files on YOUR computer.
+  You can read them, see exactly what she knows about you, correct, erase.
+  Nobody else reads them.
+
+- **Honest by construction.** She says "I don't know" instead of making
+  things up. And before changing an important fact about your life in her
+  memory, she asks. She never rewrites your life in silence.
+
+- **She helps you think and write.** Putting ideas in order, drafting a
+  letter, preparing an email, thinking out loud with someone who knows
+  your context.
+
+- **The First Coffee.** On install, she knows nothing about you, and she
+  says so. She asks her questions one at a time — your name, your city,
+  your job, your schedule — and her file fills up as you talk.
+
+## What she does not do — the honest list
+
+- **No tools**: no Internet, no email, no calendar, no images, no voice
+  (text only), no actions on your computer. She talks, she remembers,
+  she drafts. That's it.
+
+- **One human, one thread** of conversation.
+
+- Her intelligence is that of the bundled local model (24 billion
+  parameters): less deep than a big cloud model.
+
+- Her memory is the retained **facts** — not the word-for-word of your
+  old conversations.
+
+- She is born French: her soul file is in French, and she speaks French
+  natively. Everything is plain text — translating her soul into your
+  language takes two minutes (see "Playing with her" below).
+
+## What you need
+
+- A Windows PC with a graphics card with at least 12 GB of video memory
+  (e.g. RTX 3060 12 GB, 4070) and 32 GB of RAM or more.
+
+- Python 3 (to run `karine.py`).
+
+- About 11 GB of disk space.
+
+- The default downloaded model (Dolphin Venice 24B IQ3_M, ~10 GB) is the
+  one tested with Karine, and it fits in a 12 GB card. With a bigger card,
+  the Q4_K_M variant of the same model (see the comment in
+  `telechargez.ps1`) gives a bit more finesse.
 
 ## Installation
 
-1. Lance `telechargez.ps1` (clic droit → Exécuter avec PowerShell). Il va chercher le
-   moteur (KoboldCpp) et le modèle (Dolphin Venice 24B) aux sources officielles et
-   vérifie l'empreinte du modèle. Windows peut afficher un avertissement SmartScreen
-   pour un fichier non signé : c'est connu, le moteur vient du dépôt officiel indiqué
-   dans le script — vérifie l'adresse avant de continuer.
-2. Double-clique **`LANCER-KARINE.bat`**. Le moteur part tout seul, ton navigateur
-   s'ouvre sur Karine, pis elle te parle en premier.
-3. Dis-lui ton nom. Donne-lui le sien si « Karine » ne te convient pas : c'est TA
-   compagne, son nom t'appartient (ça se change dans `ame/system-prompt.txt`).
+1. Run `telechargez.ps1` (right-click → Run with PowerShell). It fetches
+   the engine (KoboldCpp) and the model (Dolphin Venice 24B) from their
+   official sources and verifies the model's fingerprint. Windows may show
+   a SmartScreen warning for an unsigned file: this is known — the engine
+   comes from the official repository named in the script; check the
+   address before continuing.
 
-Pour fermer Karine : ferme la page dans ton navigateur, puis la petite fenêtre
-du programme (celle qui s'appelle « Karine »). Si tu préfères l'ancienne façon,
-`python karine.py` tout court la lance dans la console.
+2. Double-click **`LANCER-KARINE.bat`**. The engine starts by itself, your
+   browser opens on Karine, and she speaks first.
 
-## Comment ça marche
+3. Tell her your name. Give her hers if "Karine" does not suit you: she is
+   YOUR companion, her name belongs to you (it can be changed in
+   `ame/system-prompt.txt`).
 
-- `ame/system-prompt.txt` — son âme : qui elle est, ses règles. Texte clair, modifiable.
-- `ame/commis.txt` — les instructions de son commis de mémoire.
-- `memoire/MEMORY.md` — ce qu'elle sait de toi. Lis-le, corrige-le à la main si tu veux :
-  c'est le tien.
-- `memoire/JOURNAL.md` — chaque ajout, remplacement et retrait, avec les anciens textes.
-  Rien ne se perd : tout se défait à la main à partir d'ici.
-- `memoire/EN-ATTENTE.md` — les changements sensibles en attente de ton oui. Dans la
-  fenêtre, ils apparaissent avec des boutons Oui / Non ; dans la console, elle te les
-  présente au prochain lancement, un par un.
+To close Karine: close the page in your browser, then the small program
+window (the one titled "Karine"). If you prefer the old way, plain
+`python karine.py` launches her in the console.
 
-## Pour bien lui apprendre (important)
+## How it works
 
-Donne-lui **une information importante à la fois**. Si tu lui donnes beaucoup de
-choses dans un même message — ton horaire, ta famille, ta santé, ton adresse
-d'un seul coup — une partie peut lui échapper et ne pas entrer dans sa mémoire.
-C'est comme avec une personne : ce qui est dit en passant, au milieu de trois
-autres sujets, peut se perdre.
+- `ame/system-prompt.txt` — her soul: who she is, her rules. Plain text,
+  editable.
 
-- Un fait important = un message pour ce fait-là, dit clairement.
-- Si tu n'es pas sûr qu'elle l'a retenu, demande-lui de te réciter ce qu'elle
-  sait. Ce qui manque, redis-le lui, seul — elle va le prendre.
-- Sa mémoire s'améliore avec le temps : plus vos faits sont dits simplement,
-  plus son fichier est fidèle.
+- `ame/commis.txt` — the instructions of her memory clerk.
 
-## La fenêtre du programme
+- `memoire/MEMORY.md` — what she knows about you. Read it, correct it by
+  hand if you want: it is yours.
 
-Quand tu lances Karine par le `.bat`, une petite fenêtre reste ouverte en plus
-de ton navigateur : c'est le programme lui-même, c'est normal. Deux choses à savoir :
+- `memoire/JOURNAL.md` — every addition, replacement and removal, with the
+  old texts. Nothing is lost: everything can be undone by hand from here.
 
-- Ne la ferme pas pendant que tu lui parles : la fermer, c'est fermer Karine.
-- Si elle semble **gelée** après que tu as cliqué dedans, appuie sur **Entrée** :
-  Windows met ces fenêtres en pause quand on sélectionne du texte, c'est un
-  piège classique, elle n'a pas planté.
+- `memoire/EN-ATTENTE.md` — sensitive changes waiting for your yes. In the
+  window, they appear with Yes / No buttons; in the console, she presents
+  them at the next launch, one by one.
 
-## Si tu veux jouer avec
+## Teaching her well (important)
 
-Tout est ouvert, c'est fait pour ça :
+Give her **one important piece of information at a time**. If you give her
+many things in a single message — your schedule, your family, your health,
+your address all at once — part of it can slip past her and never reach
+her memory. It is like with a person: what is said in passing, in the
+middle of three other topics, can get lost.
 
-- **Son âme** (`ame/system-prompt.txt`) : son nom, son caractère, ses règles —
-  ça se change en texte clair, en deux minutes.
-- **Les règles de sa mémoire** (`ame/commis.txt`) : c'est quoi un fait, c'est quoi
-  « sensible » — ajustables.
-- **Sa mémoire** (`memoire/`) : lis-la, corrige-la à la main, c'est tes fichiers.
-- **Son cerveau** : n'importe quel modèle GGUF dans KoboldCpp, elle s'y branche.
-- **Son code** : un seul fichier Python (`karine.py`), bibliothèque standard
-  seulement — lisible, modifiable. La fenêtre de chat est dedans (couleurs,
-  mise en page).
-- Il n'y a pas de système de plugins encore : modifier = éditer les fichiers
-  directement. V'là la base solide — à cette heure, fais ce que tu as besoin
-  pour toi.
+- One important fact = one message for that fact, said clearly.
 
-## Les règles qu'elle suit
+- If you are not sure she kept it, ask her to recite what she knows. What
+  is missing, tell her again, on its own — she will take it.
 
-- Rien ne commence sans ton go explicite.
-- Elle dit « je le sais pas » au lieu d'inventer.
-- Un fait par note, jamais de réécriture complète de la mémoire.
-- Santé, famille, argent, adresse : remplacement ou retrait seulement avec ta
+- Her memory improves with time: the more simply your facts are said,
+  the more faithful her file is.
+
+## The program window
+
+When you launch Karine through the `.bat`, a small window stays open next
+to your browser: that is the program itself, it is normal. Two things to
+know:
+
+- Do not close it while you talk to her: closing it closes Karine.
+
+- If it seems **frozen** after you clicked inside it, press **Enter**:
+  Windows pauses these windows when text is selected — a classic trap;
+  she has not crashed.
+
+## Playing with her
+
+Everything is open, that is the point:
+
+- **Her soul** (`ame/system-prompt.txt`): her name, her character, her
+  rules — plain text, changed in two minutes. This is also where you
+  translate her into your language.
+
+- **Her memory rules** (`ame/commis.txt`): what a fact is, what counts as
+  "sensitive" — adjustable.
+
+- **Her memory** (`memoire/`): read it, correct it by hand — they are
+  your files.
+
+- **Her brain**: any GGUF model in KoboldCpp — she plugs into it.
+
+- **Her code**: a single Python file (`karine.py`), standard library
+  only — readable, modifiable. The chat window lives inside it (colors,
+  layout).
+
+- There is no plugin system yet: modifying means editing the files
+  directly. Here is the solid base — now make what you need for yourself.
+
+## The rules she follows
+
+- Nothing starts without your explicit go.
+
+- She says "I don't know" instead of inventing.
+
+- One fact per note, never a full rewrite of the memory.
+
+- Health, family, money, address: replacement or removal only with your
   confirmation.
-- Le doute profite à l'ajout, jamais à la suppression.
 
-## Versions épinglées
+- When in doubt, add — never delete.
 
-Voir `VERSIONS.md`. Moteur et modèle ne sont PAS inclus dans ce paquet : le
-téléchargeur va les chercher aux sources officielles (voir `LICENCES.md`).
+## Pinned versions
+
+See `VERSIONS.md`. The engine and the model are NOT included in this
+package: the downloader fetches them from their official sources (see
+`LICENCES.md`).
